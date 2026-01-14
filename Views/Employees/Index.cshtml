@@ -1,0 +1,67 @@
+﻿@model IEnumerable<TrialWebApplication1.Models.Employee>
+
+<h2>Employees</h2>
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="form-inline">
+        <input type="text" name="searchTerm"
+               value="@Context.Request.Query["searchTerm"]"
+               class="form-control mr-2"
+               placeholder="Search by name or department" />
+
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-secondary ml-2">Clear</a>
+    </div>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Employee</a>
+</p>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No employees found.
+    </div>
+}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Email</td>
+            <td>@item.Department</td>
+            <td>@string.Format("{0:C}", item.Salary)</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+
+            </td>
+        </tr>
+    }
+</table>
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@i"
+                   asp-route-searchTerm="@Context.Request.Query["searchTerm"]">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+
